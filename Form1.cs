@@ -28,6 +28,8 @@ namespace AkademikADOApp
                 conn = new SqlConnection(connString);
                 conn.Open();
                 lblStatus.Text = "Status : Database Connected";
+                // --- TAMBAHAN BARU: WARNA HIJAU ---
+                lblStatus.ForeColor = Color.Green;
                 MessageBox.Show("Koneksi ke database berhasil!");
             }
             catch (Exception ex)
@@ -42,6 +44,7 @@ namespace AkademikADOApp
             {
                 conn.Close();
                 lblStatus.Text = "Status : Database Disconnected";
+                lblStatus.ForeColor = Color.Red;
                 MessageBox.Show("Koneksi diputuskan!");
             }
         }
