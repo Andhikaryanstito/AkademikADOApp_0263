@@ -8,6 +8,7 @@ namespace AkademikADOApp
 {
     public partial class Form1 : Form
     {
+        // Menggunakan nama server laptop kamu: LAPTOP-7SOCNODM\ANDHIKA1
         string connString = @"Data Source=LAPTOP-7SOCNODM\ANDHIKA1; Initial Catalog=DBAkademikADO; Integrated Security=True";
         SqlConnection conn;
 
@@ -34,12 +35,10 @@ namespace AkademikADOApp
             }
             catch (Exception ex)
             {
-                // Pesan ini akan muncul jika nama server atau DB masih salah
                 MessageBox.Show("Koneksi gagal : " + ex.Message);
             }
         }
-
-        private void btnDisconnect_Click(object sender, EventArgs e)
+        private void btnDisconnect_Click_1(object sender, EventArgs e)
         {
             if (conn != null && conn.State != ConnectionState.Closed)
             {
