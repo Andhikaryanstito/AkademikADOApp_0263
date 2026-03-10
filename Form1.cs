@@ -20,11 +20,15 @@ namespace AkademikADOApp
         {
             try
             {
-                conn = new SqlConnection(connString);
-                conn.Open();
-                lblStatus.Text = "Status : Database Connected";
-                lblStatus.ForeColor = Color.Green;
-                MessageBox.Show("Koneksi ke database berhasil!");
+                if (conn == null) conn = new SqlConnection(connString);
+
+                if (conn.State == ConnectionState.Closed)
+                {
+                    conn.Open();
+                    lblStatus.Text = "Status : Database Connected";
+                    lblStatus.ForeColor = Color.Green;
+                    MessageBox.Show("Koneksi ke database berhasil!");
+                }
             }
             catch (Exception ex)
             {
