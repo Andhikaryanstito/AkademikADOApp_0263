@@ -7,15 +7,34 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
+using System.Data.SqlClient; 
 
 namespace AkademikADOApp
 {
     public partial class Form1 : Form
     {
+        string connString = @"Data Source=DESKTOP-RAM20FI\APRILIYA; Initial Catalog=DBAkademikADO; Integrated Security=True";
+        SqlConnection conn;
+
         public Form1()
         {
             InitializeComponent();
+        }
+
+     
+        private void btnConnect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                conn = new SqlConnection(connString);
+                conn.Open();
+                lblStatus.Text = "Status : Database Connected";
+                MessageBox.Show("Koneksi ke database berhasil!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Koneksi gagal : " + ex.Message);
+            }
         }
     }
 }
