@@ -14,8 +14,9 @@ namespace AkademikADOApp
         public Form1()
         {
             InitializeComponent();
-            // Membuat aplikasi muncul di tengah layar
             this.StartPosition = FormStartPosition.CenterScreen;
+            // Memberikan judul pada jendela aplikasi
+            this.Text = "ADO.NET Connection Manager";
         }
 
         private void btnConnect_Click(object sender, EventArgs e)
