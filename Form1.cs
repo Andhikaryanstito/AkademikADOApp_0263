@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 
@@ -28,7 +23,6 @@ namespace AkademikADOApp
                 conn = new SqlConnection(connString);
                 conn.Open();
                 lblStatus.Text = "Status : Database Connected";
-                // --- TAMBAHAN BARU: WARNA HIJAU ---
                 lblStatus.ForeColor = Color.Green;
                 MessageBox.Show("Koneksi ke database berhasil!");
             }
