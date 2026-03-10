@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient; 
+using System.Data.SqlClient;
 
 namespace AkademikADOApp
 {
@@ -21,7 +21,6 @@ namespace AkademikADOApp
             InitializeComponent();
         }
 
-     
         private void btnConnect_Click(object sender, EventArgs e)
         {
             try
@@ -34,6 +33,16 @@ namespace AkademikADOApp
             catch (Exception ex)
             {
                 MessageBox.Show("Koneksi gagal : " + ex.Message);
+            }
+        }
+
+        private void btnDisconnect_Click(object sender, EventArgs e)
+        {
+            if (conn != null && conn.State == ConnectionState.Open)
+            {
+                conn.Close();
+                lblStatus.Text = "Status : Database Disconnected";
+                MessageBox.Show("Koneksi diputuskan!");
             }
         }
     }
