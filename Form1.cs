@@ -23,6 +23,7 @@ namespace AkademikADOApp
             try
             {
                 if (conn == null) conn = new SqlConnection(connString);
+
                 if (conn.State == ConnectionState.Closed)
                 {
                     conn.Open();
