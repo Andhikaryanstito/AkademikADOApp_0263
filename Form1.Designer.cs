@@ -41,6 +41,8 @@
             this.btnConnect.TabIndex = 0;
             this.btnConnect.Text = "Connect Database";
             this.btnConnect.UseVisualStyleBackColor = true;
+            // BARIS DIBAWAH INI ADALAH KABEL UNTUK CONNECT
+            this.btnConnect.Click += new System.EventHandler(this.btnConnect_Click);
             // 
             // btnDisconnect
             // 
@@ -50,6 +52,7 @@
             this.btnDisconnect.TabIndex = 1;
             this.btnDisconnect.Text = "Disconnect Database";
             this.btnDisconnect.UseVisualStyleBackColor = true;
+            // BARIS DIBAWAH INI ADALAH KABEL UNTUK DISCONNECT
             this.btnDisconnect.Click += new System.EventHandler(this.btnDisconnect_Click_1);
             // 
             // lblStatus
@@ -83,4 +86,3 @@
         private System.Windows.Forms.Label lblStatus;
     }
 }
-
