@@ -14,6 +14,8 @@ namespace AkademikADOApp
         public Form1()
         {
             InitializeComponent();
+            // Membuat aplikasi muncul di tengah layar
+            this.StartPosition = FormStartPosition.CenterScreen;
         }
 
         private void btnConnect_Click(object sender, EventArgs e)
@@ -21,7 +23,6 @@ namespace AkademikADOApp
             try
             {
                 if (conn == null) conn = new SqlConnection(connString);
-
                 if (conn.State == ConnectionState.Closed)
                 {
                     conn.Open();
