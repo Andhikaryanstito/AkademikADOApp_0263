@@ -15,7 +15,6 @@ namespace AkademikADOApp
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-            // Memberikan judul pada jendela aplikasi
             this.Text = "ADO.NET Connection Manager";
         }
 
@@ -40,7 +39,7 @@ namespace AkademikADOApp
 
         private void btnDisconnect_Click(object sender, EventArgs e)
         {
-            if (conn != null && conn.State == ConnectionState.Open)
+            if (conn != null && conn.State != ConnectionState.Closed)
             {
                 conn.Close();
                 lblStatus.Text = "Status : Database Disconnected";
